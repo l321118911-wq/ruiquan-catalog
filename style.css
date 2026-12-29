@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+:root{--ink:#092f40;--sea:#08647a;--mint:#8debd5;--pale:#edf4f5;--line:#d1dfe3}
+body{margin:0;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:#107686}
+:focus-visible{outline:3px solid #e59628;outline-offset:4px}
+.wrap{width:min(1160px,88%);margin:auto}
+.nav,nav,footer .wrap,strong,dl div{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{border-bottom:1px solid var(--line)}
+.nav{min-height:80px}
+.brand{font-weight:1000;letter-spacing:-1px;font-size:26px;display:flex;align-items:center;gap:10px}
+.brand:before{content:"";border:7px solid var(--sea);width:15px;height:15px;display:block;border-radius:50% 50% 0 50%;transform:rotate(-10deg)}
+nav,.btn,.ask{font-size:15px;font-weight:bold}
+.btn{display:inline-block;background:var(--ink);color:white;padding:13px 22px;border:0;border-radius:5px;cursor:pointer}
+.btn:hover{background:var(--sea);color:white}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:white}
+.intro{padding:clamp(62px,6.8vw,115px) 5% clamp(62px,6.8vw,115px) max(12%,calc(100% - 580px))}
+.hero img{width:100%;height:100%;min-height:0;object-fit:cover}
+small{display:block;text-transform:uppercase;color:var(--sea);font:bold 12px/1.5 'Courier New',monospace;letter-spacing:1.7px}
+.hero small{color:var(--mint)}
+.hero p{color:#deedf3;max-width:440px;margin:22px 0 32px}
+.hero .btn{background:var(--mint);color:var(--ink)}
+.hero .btn:hover{background:white}
+h1,h2{line-height:1.05;letter-spacing:-.05em;text-wrap:balance}
+h1{font-size:clamp(42px,4.7vw,67px);margin:20px 0}
+h2{font-size:clamp(34px,3.5vw,50px);margin:12px 0 30px}
+p{font-size:18px;line-height:1.6;color:#44616d;max-width:680px}
+section{padding:68px 0}
+.tiles,.pair{display:grid;gap:28px;grid-template-columns:repeat(3,1fr)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
+.pic{height:218px;display:grid;place-items:center;background:var(--pale);position:relative;border-radius:6px}
+.pic small{position:absolute;top:16px;left:18px;letter-spacing:1px}
+.pic img{width:65%;height:150px;object-fit:contain;transition:transform .2s}
+.tile:hover img{transform:scale(1.07)}
+strong{padding:15px 0;font-size:20px;line-height:1.2;letter-spacing:-.03em}
+strong span,.ask{color:var(--sea)}
+.ask{border-bottom:1px solid}
+#oem{background:var(--pale)}
+article,form{border:1px solid var(--line);border-radius:8px}
+.pad,form{padding:clamp(18px,3vw,36px)}
+article h2{font-size:28px}
+dl div{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+dd{margin:0;color:#41616e}
+.note{font-size:14px}
+.contact{gap:7%;margin-top:0}
+.contact dt{font-weight:bold;margin-top:22px}
+form{background:#f6f9fa}
+input,textarea{display:block;width:100%;background:white;border:1px solid #aabec5;border-radius:4px;padding:12px;font:16px Arial;color:var(--ink);margin:5px 0 16px}
+label{font-weight:bold;font-size:14px}
+footer{background:var(--ink);color:#fff}
+footer .wrap{padding:36px 0;font-size:14px}
+footer a:hover{color:var(--mint)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero img{height:330px}.intro{padding:56px 6%}.pair{grid-template-columns:1fr;gap:24px}.hero h1{font-size:clamp(38px,8vw,64px)}}
+@media(max-width:600px){.wrap{width:90%}nav,.nav{gap:12px}.nav{min-height:66px}.brand{font-size:19px;gap:6px}.brand:before{width:10px;height:10px;border-width:5px}.oem{display:none}nav,.nav .btn{font-size:13px}.nav .btn{padding:10px}.hero img{height:235px}.tiles{grid-template-columns:1fr;gap:16px}section{padding:44px 0}footer .wrap{align-items:start;flex-direction:column;gap:10px}dl div{flex-direction:column;gap:2px;align-items:start}.intro{padding:44px 5%}.pic{height:190px}}
+/* 未替换的竖屏视频封面沿用原有展示。 */
+.tile .pic{overflow:hidden}
+.tile .pic img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.tile .pic small{z-index:1;background:var(--ink);color:white;border-radius:3px;padding:4px 8px}
+article{display:grid;grid-template-columns:39% minmax(0,1fr);overflow:hidden;background:white;align-items:center}
+.product-photo{display:block;background:var(--pale);cursor:zoom-in}
+.product-photo img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+article .pad{padding:22px}
+article h2{font-size:25px;line-height:1.12;margin-bottom:18px;letter-spacing:-.035em}
+article dl div{display:block;line-height:1.35;font-size:14px;padding:7px 0}
+article dt{font-weight:bold}
+article .ask{line-height:1.7}
+#draft .ask{display:inline-block;margin-right:12px;margin-bottom:9px}
+#draft [hidden]{display:none}
+.contact dd{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-width:1150px){.pair:not(.contact){grid-template-columns:1fr}.pair article{grid-template-columns:238px 1fr}article dl div{display:flex}}
+@media(min-width:681px) and (max-width:900px){article{grid-template-columns:230px minmax(0,1fr)}}
+@media(max-width:680px){article{display:block}.product-photo{display:grid;place-items:center}.product-photo img{width:auto;max-width:100%;height:340px}article .pad{padding:20px}article dl div{display:flex;align-items:start;flex-direction:column;gap:2px}}
+
+/* 目录方图按原比例显示，标签放在画面外，保留接头及管路全貌。 */
+.tile .pic[data-source]{background:#fff;border:1px solid var(--line)}
+.tile .pic[data-source] img{object-fit:contain;inset:10px 0 37px;height:calc(100% - 47px);margin:auto;width:auto;max-width:98%}
+.tile .pic[data-source="video"] img{width:auto;aspect-ratio:1;object-fit:cover;border-radius:5px}
+.tile .pic[data-source] small{top:auto;bottom:8px;left:12px;padding:1px 6px;font-size:11px}
+.tile .pic[data-source] span{text-align:right;bottom:10px;right:14px;left:auto;width:auto}
+.pic[data-source] span,.product-photo[data-source] span{font:600 11px/1.4 Arial,sans-serif;color:#456572;letter-spacing:.04em}
+.pic[data-source] span{position:absolute;bottom:7px;left:0;width:100%;text-align:center}
+.product-photo[data-source]{display:flex;flex-direction:column;align-items:center;background:#fff;gap:12px;padding:10px}
+.product-photo[data-source] img{aspect-ratio:1;width:100%;height:auto;max-width:360px}
+@media(max-width:680px){.product-photo[data-source]{padding:20px 18px 0}.product-photo[data-source] img{max-width:294px}}
+.product-photo[data-source] em{font:13px/1.4 Arial,sans-serif;color:#456572;text-align:center;margin-top:-6px}
